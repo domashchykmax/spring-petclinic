@@ -1,3 +1,7 @@
+INSERT INTO users VALUES (default, 'Maksym Domashchuk', 'maksym@example.com');
+INSERT INTO users VALUES (default, 'Olena Koval', 'olena.koval@example.com');
+INSERT INTO users VALUES (default, 'Andrii Melnyk', 'andrii.melnyk@example.com');
+
 INSERT INTO vets VALUES (default, 'James', 'Carter');
 INSERT INTO vets VALUES (default, 'Helen', 'Leary');
 INSERT INTO vets VALUES (default, 'Linda', 'Douglas');
