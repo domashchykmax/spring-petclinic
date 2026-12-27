@@ -2,6 +2,7 @@ package org.springframework.samples.petclinic.user;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -9,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -53,6 +55,15 @@ class UserController {
 	@ResponseBody
 	public Collection<User> showResourcesUserList() {
 		return this.userRepository.findAll();
+	}
+
+	@GetMapping({ "/users/{id}" })
+	public @ResponseBody User showUser(@PathVariable Integer id) {
+		return this.userRepository.findAll()
+			.stream()
+			.filter(u -> Objects.equals(u.getId(), id))
+			.findFirst()
+			.orElse(null);
 	}
 
 }
